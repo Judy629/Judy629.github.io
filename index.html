@@ -107,8 +107,8 @@ h3.sub:first-child{margin-top:0}
 .paper .fig.n3{flex-direction:row;align-items:center}
 .paper .fig.row{flex-direction:row;align-items:center}.paper .fig.row>.fr{flex:1 1 0;min-width:0}.paper .fig.n3>.fr{flex:764 1 0;min-width:0}
 .paper .fig .col{flex:600 1 0;min-width:0;display:flex;flex-direction:column;gap:6px}
-.paper .fr{position:relative;aspect-ratio:3/2;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:zoom-in}
-.paper .fr img,.paper .fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.paper .fr{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:zoom-in}
+.paper .fr img,.paper .fr video{display:block;width:100%;height:auto;max-width:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .paper .fr:hover img,.paper .fr:hover video{transform:scale(1.05)}
 .paper .fr:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .paper .t{font-weight:600;font-size:15.5px;line-height:1.4;padding-right:76px}
@@ -175,7 +175,7 @@ footer{padding:56px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.paper{animation:none;opacity:1}*{transition:none!important}}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(20,19,17,.82);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;opacity:0;pointer-events:none;transition:opacity .25s}
 .lb.open{opacity:1;pointer-events:auto}
-.lb img,.lb video{max-width:min(1200px,100%);max-height:88vh;background:#fff;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.lb img,.lb video{width:auto;height:auto;object-fit:contain;flex:none;max-width:min(1200px,100%);max-height:88vh;background:#fff;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -664,7 +664,7 @@ function wireFigs(){
   papersEl.querySelectorAll(".fr").forEach(fr => {
     const m = fr.firstElementChild;
     // frame takes the figure's own proportions, so the image fills it exactly
-    const fit = () => { const w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight; if(w && h){ fr.style.aspectRatio = `${w}/${h}`; fr.style.setProperty("--ar", w/h); } };
+    const fit = () => { const w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight; if(w && h) fr.style.setProperty("--ar", w/h); };
     if(m.tagName === "VIDEO"){ if(m.readyState >= 1) fit(); else m.addEventListener("loadedmetadata", fit); }
     else { if(m.complete) fit(); else m.addEventListener("load", fit); }
     if(m.tagName === "VIDEO"){ if(vio) vio.observe(m); else if(!reduce) m.play().catch(() => {}); }
